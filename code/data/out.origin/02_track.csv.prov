@@ -1,0 +1,13 @@
+{
+ "file": "02_track.csv",
+ "rows": 30001,
+ "cols": [
+  "t",
+  "lat",
+  "lon",
+  "speed"
+ ],
+ "note": "GPFPD 航迹点",
+ "script": "p02_ingest_imu.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

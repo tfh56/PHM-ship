@@ -1,0 +1,280 @@
+[
+ {
+  "step": "p01",
+  "files": 59,
+  "slices": 3009,
+  "channels": 839,
+  "alarm_channels": 673,
+  "npz_md5": "4908e04d"
+ },
+ {
+  "step": "p02",
+  "files": 1,
+  "imu_slices": 49,
+  "t_span_s": 600.0
+ },
+ {
+  "step": "p03",
+  "raw": 673,
+  "kept": 31,
+  "removed": 642,
+  "removed_pct": 95.4
+ },
+ {
+  "step": "p04",
+  "jaccard": 0.9931,
+  "tau_all": 32.0,
+  "tau_F": 10.0,
+  "pos_O": 434,
+  "pos_F": 431
+ },
+ {
+  "step": "p05",
+  "metrics": [
+   {
+    "variant": "unsupervised",
+    "label": "purified",
+    "threshold": 0.6655,
+    "macro_f1": 0.4161,
+    "f1_pos": 0.8322,
+    "f1_neg": 0.0,
+    "auc": 0.6001
+   },
+   {
+    "variant": "unsupervised",
+    "label": "original",
+    "threshold": 0.6655,
+    "macro_f1": 0.4161,
+    "f1_pos": 0.8322,
+    "f1_neg": 0.0,
+    "auc": 0.6001
+   },
+   {
+    "variant": "normal_profile",
+    "label": "purified",
+    "threshold": 0.6604,
+    "macro_f1": 0.4161,
+    "f1_pos": 0.8322,
+    "f1_neg": 0.0,
+    "auc": 0.1773
+   },
+   {
+    "variant": "normal_profile",
+    "label": "original",
+    "threshold": 0.6604,
+    "macro_f1": 0.4161,
+    "f1_pos": 0.8322,
+    "f1_neg": 0.0,
+    "auc": 0.1773
+   }
+  ]
+ },
+ {
+  "step": "p06",
+  "linkage_rows": 590
+ },
+ {
+  "step": "p07",
+  "total_triggers": 6229
+ },
+ {
+  "step": "p08",
+  "iters": [
+   {
+    "iteration": 1,
+    "slice_range": "0-901",
+    "slices": 902,
+    "skills": 6,
+    "gate": 0.4,
+    "triggers": 1684,
+    "macro_precision": 0.5,
+    "macro_recall": 0.26,
+    "macro_f1": 0.3421,
+    "policy": "initial gates 0.40"
+   },
+   {
+    "iteration": 2,
+    "slice_range": "902-2105",
+    "slices": 1204,
+    "skills": 8,
+    "gate": 0.5,
+    "triggers": 400,
+    "macro_precision": 0.5,
+    "macro_recall": 0.4668,
+    "macro_f1": 0.4828,
+    "policy": "gate lift 0.40→0.50 + split 03/05 (overload)"
+   },
+   {
+    "iteration": 3,
+    "slice_range": "2106-3008",
+    "slices": 903,
+    "skills": 8,
+    "gate": 0.5,
+    "triggers": 3095,
+    "macro_precision": 0.8001,
+    "macro_recall": 0.696,
+    "macro_f1": 0.6567,
+    "policy": "hold 0.50"
+   }
+  ]
+ },
+ {
+  "step": "p09",
+  "worst_channel": "engine/alarm_generator_1_comprehensive_alarm",
+  "worst_delta": -0.0392
+ },
+ {
+  "step": "p09",
+  "worst_channel": "engine/alarm_generator_1_comprehensive_alarm",
+  "worst_delta": -0.0392
+ },
+ {
+  "step": "p09",
+  "worst_channel": "engine/alarm_generator_1_comprehensive_alarm",
+  "worst_delta": 0.0789
+ },
+ {
+  "step": "p04",
+  "jaccard": 0.922,
+  "tau_all": 29.0,
+  "tau_F": 7.0,
+  "pos_O": 806,
+  "pos_F": 870
+ },
+ {
+  "step": "p05",
+  "metrics": [
+   {
+    "variant": "unsupervised",
+    "label": "purified",
+    "threshold": 0.6655,
+    "macro_f1": 0.495,
+    "f1_pos": 0.9899,
+    "f1_neg": 0.0,
+    "auc": 0.0018
+   },
+   {
+    "variant": "unsupervised",
+    "label": "original",
+    "threshold": 0.6655,
+    "macro_f1": 0.495,
+    "f1_pos": 0.9899,
+    "f1_neg": 0.0,
+    "auc": 0.0018
+   },
+   {
+    "variant": "normal_profile",
+    "label": "purified",
+    "threshold": 0.6604,
+    "macro_f1": 0.495,
+    "f1_pos": 0.9899,
+    "f1_neg": 0.0,
+    "auc": 0.0503
+   },
+   {
+    "variant": "normal_profile",
+    "label": "original",
+    "threshold": 0.6604,
+    "macro_f1": 0.495,
+    "f1_pos": 0.9899,
+    "f1_neg": 0.0,
+    "auc": 0.0503
+   }
+  ]
+ },
+ {
+  "step": "p06",
+  "linkage_rows": 590
+ },
+ {
+  "step": "p07",
+  "total_triggers": 6229
+ },
+ {
+  "step": "p08",
+  "iters": [
+   {
+    "iteration": 1,
+    "slice_range": "0-901",
+    "slices": 902,
+    "skills": 6,
+    "gate": 0.4,
+    "triggers": 1684,
+    "macro_precision": 0.5831,
+    "macro_recall": 0.7825,
+    "macro_f1": 0.5036,
+    "policy": "initial gates 0.40"
+   },
+   {
+    "iteration": 2,
+    "slice_range": "902-2105",
+    "slices": 1204,
+    "skills": 8,
+    "gate": 0.5,
+    "triggers": 400,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "policy": "gate lift 0.40→0.50 + split 03/05 (overload)"
+   },
+   {
+    "iteration": 3,
+    "slice_range": "2106-3008",
+    "slices": 903,
+    "skills": 8,
+    "gate": 0.5,
+    "triggers": 3095,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "policy": "hold 0.50"
+   }
+  ]
+ },
+ {
+  "step": "p09",
+  "worst_channel": "engine/alarm_generator_1_comprehensive_alarm",
+  "worst_delta": 0.0
+ },
+ {
+  "step": "p10",
+  "cv": [
+   {
+    "fold": 1,
+    "n_test": 602,
+    "normal_profile": 0.7765,
+    "unsupervised": 0.7518
+   },
+   {
+    "fold": 2,
+    "n_test": 602,
+    "normal_profile": 0.7461,
+    "unsupervised": 0.7587
+   },
+   {
+    "fold": 3,
+    "n_test": 601,
+    "normal_profile": 0.5305,
+    "unsupervised": 0.5285
+   },
+   {
+    "fold": 4,
+    "n_test": 602,
+    "normal_profile": 0.8264,
+    "unsupervised": 0.8239
+   },
+   {
+    "fold": 5,
+    "n_test": 602,
+    "normal_profile": 0.0,
+    "unsupervised": 0.0
+   },
+   {
+    "fold": "pooled_macroF1",
+    "n_test": 3009,
+    "normal_profile": 0.4101,
+    "unsupervised": ""
+   }
+  ]
+ }
+]

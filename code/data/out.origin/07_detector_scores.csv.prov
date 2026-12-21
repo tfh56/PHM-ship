@@ -1,0 +1,15 @@
+{
+ "file": "07_detector_scores.csv",
+ "rows": 602,
+ "cols": [
+  "slice",
+  "timestamp",
+  "score_unsup",
+  "score_np",
+  "label_O",
+  "label_F"
+ ],
+ "note": "部署折 602 切片; 两变体评分",
+ "script": "p05_detect.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

@@ -1,0 +1,2 @@
+jaccard,inter,union,pos_rate_O,pos_rate_F,n,tau_all,tau_purified,inversion
+0.922,804,872,0.2679,0.2891,3009,29.0,7.0,similar

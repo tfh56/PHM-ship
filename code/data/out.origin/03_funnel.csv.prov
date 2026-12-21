@@ -1,0 +1,15 @@
+{
+ "file": "03_funnel.csv",
+ "rows": 6,
+ "cols": [
+  "stage",
+  "rule",
+  "count",
+  "delta_count",
+  "delta_pct_of_raw",
+  "remaining"
+ ],
+ "note": "673→31 净化漏斗; 论文§3.2",
+ "script": "p03_purify.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

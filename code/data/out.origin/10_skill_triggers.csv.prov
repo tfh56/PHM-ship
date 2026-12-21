@@ -1,0 +1,16 @@
+{
+ "file": "10_skill_triggers.csv",
+ "rows": 18054,
+ "cols": [
+  "slice",
+  "skill",
+  "family",
+  "kappa",
+  "sev",
+  "gate",
+  "triggered"
+ ],
+ "note": "Eq.(6) 门触发; 6 技能 × 3009 切片; 预算 3",
+ "script": "p07_gates.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

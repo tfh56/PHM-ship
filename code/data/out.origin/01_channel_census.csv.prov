@@ -1,0 +1,17 @@
+{
+ "file": "01_channel_census.csv",
+ "rows": 839,
+ "cols": [
+  "channel",
+  "kind",
+  "fires",
+  "activity_rate",
+  "mean",
+  "first_ts",
+  "last_ts",
+  "family"
+ ],
+ "note": "839 频道普查；59 文件；Δ≈12.5s；脚本 p01",
+ "script": "p01_ingest_engine.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

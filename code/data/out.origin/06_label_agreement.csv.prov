@@ -1,0 +1,18 @@
+{
+ "file": "06_label_agreement.csv",
+ "rows": 1,
+ "cols": [
+  "jaccard",
+  "inter",
+  "union",
+  "pos_rate_O",
+  "pos_rate_F",
+  "n",
+  "tau_all",
+  "tau_purified",
+  "inversion"
+ ],
+ "note": "J=0.922; 论文 §3.3 一致性",
+ "script": "p04_labels.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

@@ -1,0 +1,128 @@
+paths:
+  raw_dir: data/raw
+  out_dir: data/out
+  tsdb: tsdb/ship_tsdb.sqlite
+  fig_dir: viz/out
+slicing:
+  delta_s: 12.5
+  frame_per_file: 51
+purification:
+  statistical:
+    never_fired: true
+    always_on_rate: 0.95
+    min_fires: 5
+  semantic_patterns:
+  - running_status
+  - local_mode
+  - engage_state
+  - control_effective
+  - preheat
+  - _mode
+  - _status
+  - _state
+  - ready
+  - standby
+  - feedback
+  - software_on_off
+labels:
+  tau_quantile: 0.8
+detector:
+  kind: rcf
+  trees: 100
+  subsample: 512
+  seed: 20251216
+  variants:
+  - unsupervised
+  - normal_profile
+evaluation:
+  fold_deployment: 4
+  n_folds: 5
+  bootstrap: 10000
+  bootstrap_seed: 20251216
+fault_families:
+  temp:
+  - temperature
+  - exhaust
+  - cylinder
+  - coolant
+  - heating
+  pressure:
+  - pressure
+  - fuel
+  - lubricating
+  - air
+  - lube
+  bearing:
+  - bearing
+  - thrust
+  - vibration
+  sensor:
+  - sensor
+  - deviation
+  - large
+  - too
+  power:
+  - pms
+  - 220v
+  - 24v
+  - power
+  - battery
+  - generator
+  comm:
+  - ecu
+  - communication
+  - timeout
+  - can
+skills:
+  initial:
+  - id: SK-DIAG-01
+    family: temp
+    gate: 0.4
+    keyword: temperature
+  - id: SK-DIAG-02
+    family: pressure
+    gate: 0.4
+    keyword: pressure
+  - id: SK-DIAG-03
+    family: power
+    gate: 0.4
+    keyword: generator
+  - id: SK-DIAG-04
+    family: bearing
+    gate: 0.4
+    keyword: bearing
+  - id: SK-DIAG-05
+    family: comm
+    gate: 0.4
+    keyword: ecu
+  - id: SK-DIAG-06
+    family: sensor
+    gate: 0.4
+    keyword: deviation
+  evolution:
+    split:
+      SK-DIAG-03: SK-DIAG-03a
+      SK-DIAG-05: SK-DIAG-05a
+    gate_lift: 0.5
+    blocks_per_iter:
+    - 3
+    - 4
+    - 3
+  blocks_per_iter:
+  - 3
+  - 4
+  - 3
+perturbation:
+  top_k: 12
+gates:
+  severity_base: percentile
+  response_budget: 3
+  prompt_template: family={family} sev={sev:.2f} threads={threads}
+linkage:
+  response_actions:
+    temp: check cooling circuit; verify exhaust thermocouple; log 24h trend
+    pressure: check fuel/lube filter; verify pump standby; inspect rail pressure
+    power: inspect PMS breaker; verify backup pump auto-start; check battery bus
+    bearing: compare port/starboard bearing temps; check thrust pad wear
+    comm: poll ECU heartbeat; check CAN termination; schedule gateway reset
+    sensor: cross-check paired sensors; flag for calibration

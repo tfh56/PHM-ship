@@ -1,0 +1,14 @@
+{
+ "file": "04_removed_channels.csv",
+ "rows": 642,
+ "cols": [
+  "channel",
+  "family",
+  "stage",
+  "rule",
+  "stage_label"
+ ],
+ "note": "移除 642 通道明细",
+ "script": "p03_purify.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

@@ -1,0 +1,5 @@
+variant,label,threshold,macro_f1,f1_pos,f1_neg,auc,f1_ci95
+unsupervised,purified,0.6655,0.495,0.9899,0.0,0.0018,
+unsupervised,original,0.6655,0.495,0.9899,0.0,0.0018,
+normal_profile,purified,0.6604,0.495,0.9899,0.0,0.0503,"[0.492, 0.497]"
+normal_profile,original,0.6604,0.495,0.9899,0.0,0.0503,

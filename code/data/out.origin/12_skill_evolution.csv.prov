@@ -1,0 +1,19 @@
+{
+ "file": "12_skill_evolution.csv",
+ "rows": 3,
+ "cols": [
+  "iteration",
+  "slice_range",
+  "slices",
+  "skills",
+  "gate",
+  "triggers",
+  "macro_precision",
+  "macro_recall",
+  "macro_f1",
+  "policy"
+ ],
+ "note": "三迭代流式进化; 块分组 [3, 4, 3]",
+ "script": "p08_evolve.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

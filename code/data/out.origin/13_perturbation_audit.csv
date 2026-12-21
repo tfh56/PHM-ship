@@ -1,0 +1,13 @@
+channel,family,fires,tau_refit,macro_f1_orig,macro_f1_deleted,delta_f1,pos_recall_deleted
+engine/alarm_generator_1_comprehensive_alarm,power,2713,6.0,0.495,0.495,0.0,0.9899
+engine/alarm_generator_1_emergency_stop,power,2713,6.0,0.495,0.495,0.0,0.9899
+engine/alarm_main_engine_2_main_bearing_temperature_monitoring_module_communication_timeout,temp,2136,6.0,0.495,0.495,0.0,0.9899
+engine/alarm_main_engine_1_main_bearing_temperature_monitoring_module_communication_timeout,temp,2135,6.0,0.495,0.495,0.0,0.9899
+engine/alarm_embedded_host_telegraph_power_failure,power,2110,6.0,0.495,0.495,0.0,0.9899
+engine/alarm_bottle_outlet_pipe_low_pressure,pressure,2086,6.0,0.495,0.495,0.0,0.9899
+engine/alarm_main_engine_1_ecu_communication_timeout,comm,1178,6.0,0.495,0.495,0.0,0.9899
+engine/alarm_main_thrust_host_running_2,bearing,793,7.0,0.495,0.495,0.0,0.9899
+engine/alarm_main_engine_2_charging_indicator,other,793,7.0,0.495,0.495,0.0,0.9899
+engine/alarm_main_engine_1_charging_indicator,other,791,7.0,0.495,0.495,0.0,0.9899
+engine/alarm_main_thrust_host_running_1,bearing,791,7.0,0.495,0.495,0.0,0.9899
+engine/alarm_main_thrust_remote_effective_1,bearing,767,7.0,0.495,0.495,0.0,0.9899

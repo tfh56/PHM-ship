@@ -1,0 +1,7 @@
+stage,rule,count,delta_count,delta_pct_of_raw,remaining
+raw,alarm channels (raw),673,0,0.0,673
+statistical,never fired,602,602,89.5,71
+statistical,always on,13,13,1.9,58
+statistical,few fires (<63 s),6,6,0.9,52
+semantic,mode/status indicators,21,21,3.1,31
+kept,purified set K*,31,0,0.0,31

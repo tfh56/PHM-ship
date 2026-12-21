@@ -1,0 +1,4 @@
+iteration,slice_range,slices,skills,gate,triggers,macro_precision,macro_recall,macro_f1,policy
+1,0-901,902,6,0.4,1684,0.5831,0.7825,0.5036,initial gates 0.40
+2,902-2105,1204,8,0.5,400,1.0,1.0,1.0,gate lift 0.40→0.50 + split 03/05 (overload)
+3,2106-3008,903,8,0.5,3095,1.0,1.0,1.0,hold 0.50

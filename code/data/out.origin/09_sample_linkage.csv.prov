@@ -1,0 +1,16 @@
+{
+ "file": "09_sample_linkage.csv",
+ "rows": 590,
+ "cols": [
+  "slice",
+  "timestamp",
+  "alarm_thread",
+  "detection_thread",
+  "response_thread",
+  "trigger_thread",
+  "label_F"
+ ],
+ "note": "590 联动样本; 四线索: alarm→detect→respond→trigger",
+ "script": "p06_linkage.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

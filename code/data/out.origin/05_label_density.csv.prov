@@ -1,0 +1,18 @@
+{
+ "file": "05_label_density.csv",
+ "rows": 3009,
+ "cols": [
+  "slice",
+  "timestamp",
+  "block",
+  "density_all",
+  "density_purified",
+  "tau_all",
+  "tau_purified",
+  "label_O",
+  "label_F"
+ ],
+ "note": "τ_D=P80; 3009 切片",
+ "script": "p04_labels.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

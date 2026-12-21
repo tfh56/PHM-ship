@@ -1,0 +1,20 @@
+{
+ "file": "02_imu_slices.csv",
+ "rows": 49,
+ "cols": [
+  "bin",
+  "n_imu",
+  "n_fpd",
+  "lat",
+  "lon",
+  "sog_kn",
+  "heading_deg",
+  "pitch_deg",
+  "roll_deg",
+  "acc_rms",
+  "gyro_rms"
+ ],
+ "note": "49 导航切片 Δ=12.5s; 源 1 文件",
+ "script": "p02_ingest_imu.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

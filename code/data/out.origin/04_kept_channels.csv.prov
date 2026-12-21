@@ -1,0 +1,13 @@
+{
+ "file": "04_kept_channels.csv",
+ "rows": 31,
+ "cols": [
+  "channel",
+  "family",
+  "fires",
+  "activity_rate"
+ ],
+ "note": "K* = 31 通道; 家族分布 {'temp': 9, 'other': 8, 'pressure': 5, 'bearing': 4, 'power': 4, 'comm': 1}",
+ "script": "p03_purify.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

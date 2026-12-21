@@ -1,0 +1,7 @@
+skill,family,gate,keyword,triggers,trig_rate
+SK-DIAG-01,temp,0.4,temperature,1058,0.3516
+SK-DIAG-02,pressure,0.4,pressure,1437,0.4776
+SK-DIAG-03,power,0.4,generator,1804,0.5995
+SK-DIAG-04,bearing,0.4,bearing,767,0.2549
+SK-DIAG-05,comm,0.4,ecu,1163,0.3865
+SK-DIAG-06,sensor,0.4,deviation,0,0.0

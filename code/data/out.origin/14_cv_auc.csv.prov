@@ -1,0 +1,13 @@
+{
+ "file": "14_cv_auc.csv",
+ "rows": 6,
+ "cols": [
+  "fold",
+  "n_test",
+  "normal_profile",
+  "unsupervised"
+ ],
+ "note": "五折分块 CV; 每折重训; 阈值折内 P95",
+ "script": "p10_cv.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

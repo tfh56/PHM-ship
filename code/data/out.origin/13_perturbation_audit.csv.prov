@@ -1,0 +1,17 @@
+{
+ "file": "13_perturbation_audit.csv",
+ "rows": 12,
+ "cols": [
+  "channel",
+  "family",
+  "fires",
+  "tau_refit",
+  "macro_f1_orig",
+  "macro_f1_deleted",
+  "delta_f1",
+  "pos_recall_deleted"
+ ],
+ "note": "删除前 12 高触发通道; 阈值重拟合 P80; 评分复用",
+ "script": "p09_perturb.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

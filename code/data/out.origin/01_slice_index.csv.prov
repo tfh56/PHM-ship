@@ -1,0 +1,11 @@
+{
+ "file": "01_slice_index.csv",
+ "rows": 3009,
+ "cols": [
+  "slice",
+  "timestamp"
+ ],
+ "note": "3009 切片索引",
+ "script": "p01_ingest_engine.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

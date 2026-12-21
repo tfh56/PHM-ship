@@ -1,0 +1,17 @@
+{
+ "file": "08_detection_metrics.csv",
+ "rows": 4,
+ "cols": [
+  "variant",
+  "label",
+  "threshold",
+  "macro_f1",
+  "f1_pos",
+  "f1_neg",
+  "auc",
+  "f1_ci95"
+ ],
+ "note": "Eq.(4) RCF; 冻结阈值 P95; 10k bootstrap CI",
+ "script": "p05_detect.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}

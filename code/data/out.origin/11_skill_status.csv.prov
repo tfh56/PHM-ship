@@ -1,0 +1,15 @@
+{
+ "file": "11_skill_status.csv",
+ "rows": 6,
+ "cols": [
+  "skill",
+  "family",
+  "gate",
+  "keyword",
+  "triggers",
+  "trig_rate"
+ ],
+ "note": "技能库门面（初始门限 0.40）",
+ "script": "p07_gates.py",
+ "package_root": "/home/z/my-project/hermes_ship"
+}
