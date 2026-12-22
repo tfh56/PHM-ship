@@ -12,8 +12,65 @@ The repository holds two independent parts:
 | **Deployment platform** | repository root | Re-entrant installer for an Elastic Stack (Elasticsearch + Kibana + Fleet) with ingest pipelines, ML anomaly detection, Watcher alerts and an LLM diagnosis assistant |
 | **`hermes_ship` research suite** | `code/` | Reference implementation and reproduction package: a 10-stage pipeline, 9 paper figures, a 13-table SQLite store and the Hermes MCP diagnostic agent |
 
+## Badges and figures
+
+![PHM-ship overview illustration: ship telemetry flowing through purification, detection and agent-driven diagnosis](assets/illustrations/readme-hero-banner.png)
+
+<p>
+  <a href="https://orcid.org/0009-0001-8645-3021"><img src="assets/badges/orcid-fuhua-tang.svg" alt="ORCID iD · 0009-0001-8645-3021 (Fuhua Tang)" height="30"></a>
+  <a href="https://orcid.org/0009-0000-6831-7053"><img src="assets/badges/orcid-lihong-qi.svg" alt="ORCID iD · 0009-0000-6831-7053 (Lihong Qi)" height="30"></a>
+  <img src="assets/badges/software-copyright.svg" alt="Software copyright registration 2026R11L3437896" height="30">
+  <img src="assets/badges/zero-code-prompts.svg" alt="Zero-code prompt commands · full ship PHM lifecycle" height="30">
+</p>
+<p>
+  <img src="assets/badges/paper-eaai.svg" alt="Paper EAAI · HiTAG-Diag" height="30">
+  <img src="assets/badges/elastic-stack.svg" alt="Elastic 9.5 · ES/Kibana/Fleet" height="30">
+  <img src="assets/badges/python-pipeline.svg" alt="Python 3 · P01→P10" height="30">
+  <img src="assets/badges/repro-subset.svg" alt="Reproduction subset 59 engine + 1 IMU" height="30">
+  <img src="assets/badges/license-mulan.svg" alt="Licence Mulan PSL v1" height="30">
+</p>
+
+The nine badges are standalone SVGs. At rest each one sweeps a highlight across itself and breathes
+gently; hovering lifts and enlarges it and speeds the sweep up; pressing sinks it and sends a ripple
+out from the centre. Opening any `assets/badges/*.svg` on its own gives the same three states.
+
+### Graphical abstract
+
+![PHM-ship graphical abstract (English)](assets/figures/graphical-abstract-en.png)
+
+One chain end to end: telemetry sources → ingest and slicing → two-stage purification → dual labelling →
+NP-RCF detection → linkage and skill gates → evolution and audit → Hermes agent → Watcher alert, with six
+key metrics along the bottom.
+
+### Infographic
+
+![PHM-ship infographic (English)](assets/figures/infographic-en.png)
+
+Ten deployment handlers, the data contracts, four reproduction commands, the subset-versus-paper table,
+the 14 agent tools, and the identifiers and licence - six panels on a single sheet.
+
+### Interactive overview page
+
+Open `assets/genui/PHM-ship-可视化总览.html` in a browser: inline animated badges, a tickable stage
+orchestrator, three switchable data panels, and the list of metadata fields written into the assets.
+The page carries no external image dependency and works offline.
+
+### Identifiers and licensing
+
+- ORCID: **Fuhua Tang 0009-0001-8645-3021**; **Lihong Qi 0009-0000-6831-7053**.
+- Software copyright registration: **2026R11L3437896**.
+- Licence: **Mulan PSL v1** at the repository root (`MulanPSL.LICENSE`); the `code/` package states
+  MIT for code and CC-BY-4.0 for data products.
+- The graphical abstract, the infographic, the banner illustration and the badges all carry injected
+  copyright metadata: PNG files hold `tEXt` chunks plus an XMP packet (`iTXt`), SVG files hold a
+  `metadata` element and a header comment, covering title, authors, copyright, registration number
+  and licence.
+
+---
+
 ## Table of contents
 
+- [Badges and figures](#badges-and-figures)
 - [Part 1 — Platform deployment](#part-1--platform-deployment)
 - [Part 2 — `hermes_ship` research suite](#part-2--hermes_ship-research-suite)
 - [Data contracts](#data-contracts)
