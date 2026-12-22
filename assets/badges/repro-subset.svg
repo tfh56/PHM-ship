@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="319" height="40" viewBox="0 0 319 40" role="img" aria-label="Repro subset: 59 engine + 1 IMU">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>Repro subset - 59 engine + 1 IMU</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B6E78"/>
+      <stop offset="1" stop-color="#17A2AE"/>
+    </linearGradient>
+    <linearGradient id="sheen8" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip8">
+      <rect x="0" y="0" width="319" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd8 { animation: glow8 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh8 { animation: sheen8 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp8 { animation: none; }
+    @keyframes glow8 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen8 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(319px); }
+      100% { transform: translateX(319px); }
+    }
+    @keyframes ripple8 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd8:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd8:hover .sh8 { animation-duration: 1.05s; }
+    .bd8:active, .bd8.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd8:active .rp8, .bd8.clicked .rp8 { animation: ripple8 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd8, .sh8, .rp8 { animation: none !important; }
+    }
+  </style>
+  <g class="bd8" clip-path="url(#clip8)">
+    <rect x="0" y="0" width="319" height="40" rx="20" ry="20" fill="url(#vbg8)"/>
+    <rect x="0" y="0" width="140" height="40" rx="20" ry="20" fill="url(#lbl8)"/>
+    <rect x="142" y="0" width="8" height="40" fill="url(#lbl8)"/>
+    <rect x="140" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh8">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen8)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp8" cx="224" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">Repro subset</text>
+    <text x="160" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">59 engine + 1 IMU</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">R</text>
+  </g>
+</svg>

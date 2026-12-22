@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHM-ship · 徽标与可视化总览</title>
+<script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
+<style>
+  :root { --brand-rgb: 27,79,191; --ink:#0F172A; --mut:#5B6B82; --line:#D7E1EE; }
+  body { font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI','Helvetica Neue',sans-serif;
+         color:var(--ink); }
+  .serif { font-family:Georgia,'Times New Roman','Songti SC','SimSun',serif; }
+  .mono { font-family:'SF Mono','Menlo','Consolas','DejaVu Sans Mono',monospace; }
+  @keyframes rise { from { opacity:.92; transform: translateY(12px); } to { opacity:1; transform:none; } }
+  .rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .rise:nth-child(2) { animation-delay:.06s; }
+  .rise:nth-child(3) { animation-delay:.12s; }
+  .rise:nth-child(4) { animation-delay:.18s; }
+  .rise:nth-child(5) { animation-delay:.24s; }
+  .rise:nth-child(6) { animation-delay:.30s; }
+  .badge-cell { background:none; border:0; padding:0 6px; border-radius:14px; cursor:pointer;
+                outline:none; display:block; width:100%; }
+  .badge-cell:focus-visible { box-shadow:0 0 0 3px rgba(var(--brand-rgb),.35); }
+  .stage-card { display:block; border:1px solid #D7E1EE; border-radius:16px; background:#fff;
+                padding:14px 16px; cursor:pointer;
+                transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease; }
+  .stage-card:hover { transform: translateY(-3px); border-color:#9FB7DC; box-shadow:0 12px 24px rgba(15,23,42,.14); }
+  .stage-card:has(input:not(:checked)) { background:#FBF0DF; border-color:#E4C58E; }
+  .stage-box { width:18px; height:18px; accent-color:#1B4FBF; cursor:pointer; flex:0 0 auto; }
+  .tab-btn { border:1px solid #D7E1EE; background:#fff; color:#334155;
+             transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  .tab-btn:hover { background:#F1F5F9; }
+  .tab-btn[aria-selected="true"] { background:#1B4FBF; border-color:#1B4FBF; color:#fff; }
+  .tab-panel[hidden] { display:none; }
+  .meta-link { display:inline-flex; align-items:center; gap:6px; border-radius:999px;
+               border:1px solid #1B4FBF; color:#1B4FBF; padding:6px 14px; font-size:15px;
+               font-weight:600; text-decoration:none; transition: background .2s ease, color .2s ease; }
+  .meta-link:hover { background:#1B4FBF; color:#fff; }
+  .meta-link.disabled { opacity:.45; pointer-events:none; border-color:#94A3B8; color:#64748B; }
+  @media (prefers-reduced-motion: reduce) { .rise { animation:none; } .stage-card { transition:none; } }
+</style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-white to-slate-100">
+
+<div class="mx-auto w-full max-w-[1180px] px-5 py-10 md:px-8 md:py-14">
+
+  <header class="grid gap-8 lg:grid-cols-5">
+    <div class="lg:col-span-3">
+      <p class="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#1B4FBF]">PHM-ship · README 增强资产</p>
+      <h1 class="serif mt-3 text-[34px] font-bold leading-tight text-slate-900 md:text-[46px]">徽标、图形摘要与信息图</h1>
+      <p class="mt-4 max-w-[46rem] text-[16px] leading-relaxed text-slate-600">
+        本页把中英文版 README 新增的成套资产集中展示：九枚可交互动画徽标、图形摘要、信息图，
+        以及随图注入的版权元数据。徽标在页内为内联矢量图，因此空闲、悬停、点击三种动画都能实时触发。
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <span class="rounded-full bg-[rgba(27,79,191,0.08)] px-4 py-2 text-[15px] font-semibold text-[#1B4FBF]">九枚动画徽标</span>
+        <span class="rounded-full bg-[rgba(15,118,110,0.10)] px-4 py-2 text-[15px] font-semibold text-[#0F766E]">两套图形摘要</span>
+        <span class="rounded-full bg-[rgba(180,83,9,0.10)] px-4 py-2 text-[15px] font-semibold text-[#B45309]">元数据已注入</span>
+      </div>
+    </div>
+    <div class="lg:col-span-2">
+      <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_18px_40px_rgba(15,23,42,0.08)]">
+        <p class="text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-500">一眼看过</p>
+        <dl class="mt-4 grid grid-cols-2 gap-4">
+          <div><dt class="text-[13px] text-slate-500">发动机通道</dt><dd class="mono text-[24px] font-bold text-slate-900">839</dd></div>
+          <div><dt class="text-[13px] text-slate-500">净化后保留</dt><dd class="mono text-[24px] font-bold text-slate-900">31</dd></div>
+          <div><dt class="text-[13px] text-slate-500">智能体工具</dt><dd class="mono text-[24px] font-bold text-slate-900">14</dd></div>
+          <div><dt class="text-[13px] text-slate-500">默认执行阶段</dt><dd class="mono text-[24px] font-bold text-slate-900" id="head-count">8</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <section class="mt-14 grid gap-8 lg:grid-cols-5">
+    <div class="lg:col-span-3">
+      <h2 class="serif text-[26px] font-bold text-slate-900">九枚徽标：空闲、悬停、点击</h2>
+      <p class="mt-3 text-[16px] leading-relaxed text-slate-600">
+        空闲时徽标缓慢扫过一道高光并轻微呼吸；鼠标移到哪一枚，哪一枚就会抬升、放大并加快扫光；
+        按下时整体压深，同时从中心荡开一圈水波。点击任意一枚，右侧面板会同步刷新它的标识与出处。
+      </p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3" id="badge-grid">
+<button type="button" class="badge-cell rise group" data-idx="1" data-label="ORCID iD" data-value="0009-0001-8645-3021" data-href="https://orcid.org/0009-0001-8645-3021" data-note="唐福华（Fuhua Tang）的研究者标识。ORCID 记录：上海交通大学计算机科学硕士（2003–2005）、浙江大学计算机科学本科（1984–1988）、江南大学商学院受邀教授岗（2012 年起）。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 310 40" role="img" aria-label="ORCID iD: 0009-0001-8645-3021" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>ORCID iD - 0009-0001-8645-3021</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5F8F0B"/>
+      <stop offset="1" stop-color="#A6CE39"/>
+    </linearGradient>
+    <linearGradient id="sheen1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip1">
+      <rect x="0" y="0" width="310" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd1 { animation: glow1 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh1 { animation: sheen1 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp1 { animation: none; }
+    @keyframes glow1 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen1 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(310px); }
+      100% { transform: translateX(310px); }
+    }
+    @keyframes ripple1 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd1:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd1:hover .sh1 { animation-duration: 1.05s; }
+    .bd1:active, .bd1.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd1:active .rp1, .bd1.clicked .rp1 { animation: ripple1 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd1, .sh1, .rp1 { animation: none !important; }
+    }
+  </style>
+  <g class="bd1" clip-path="url(#clip1)">
+    <rect x="0" y="0" width="310" height="40" rx="20" ry="20" fill="url(#vbg1)"/>
+    <rect x="0" y="0" width="110" height="40" rx="20" ry="20" fill="url(#lbl1)"/>
+    <rect x="112" y="0" width="8" height="40" fill="url(#lbl1)"/>
+    <rect x="110" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh1">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen1)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp1" cx="205" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">ORCID iD</text>
+    <text x="130" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">0009-0001-8645-3021</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">iD</text>
+  </g>
+</svg>
+
+</button>
+<button type="button" class="badge-cell rise group" data-idx="2" data-label="ORCID iD" data-value="0009-0000-6831-7053" data-href="https://orcid.org/0009-0000-6831-7053" data-note="齐丽红（Lihong Qi）的研究者标识。ORCID 记录：无锡太湖学院法学院副教授，2013 年 1 月起任职。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 310 40" role="img" aria-label="ORCID iD: 0009-0000-6831-7053" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>ORCID iD - 0009-0000-6831-7053</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5F8F0B"/>
+      <stop offset="1" stop-color="#A6CE39"/>
+    </linearGradient>
+    <linearGradient id="sheen2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip2">
+      <rect x="0" y="0" width="310" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd2 { animation: glow2 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh2 { animation: sheen2 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp2 { animation: none; }
+    @keyframes glow2 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen2 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(310px); }
+      100% { transform: translateX(310px); }
+    }
+    @keyframes ripple2 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd2:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd2:hover .sh2 { animation-duration: 1.05s; }
+    .bd2:active, .bd2.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd2:active .rp2, .bd2.clicked .rp2 { animation: ripple2 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd2, .sh2, .rp2 { animation: none !important; }
+    }
+  </style>
+  <g class="bd2" clip-path="url(#clip2)">
+    <rect x="0" y="0" width="310" height="40" rx="20" ry="20" fill="url(#vbg2)"/>
+    <rect x="0" y="0" width="110" height="40" rx="20" ry="20" fill="url(#lbl2)"/>
+    <rect x="112" y="0" width="8" height="40" fill="url(#lbl2)"/>
+    <rect x="110" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh2">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen2)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp2" cx="205" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">ORCID iD</text>
+    <text x="130" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">0009-0000-6831-7053</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">iD</text>
+  </g>
+</svg>
+
+</button>
+<button type="button" class="badge-cell rise group" data-idx="3" data-label="软件著作权" data-value="2026R11L3437896" data-href="" data-note="软件著作权登记号，用于标注本仓库与配套交付物。该编号由项目方提供，未在公开数据库检索到对应记录。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 291 40" role="img" aria-label="软件著作权: 2026R11L3437896" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>软件著作权 - 2026R11L3437896</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8E2A1F"/>
+      <stop offset="1" stop-color="#D64541"/>
+    </linearGradient>
+    <linearGradient id="sheen3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip3">
+      <rect x="0" y="0" width="291" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd3 { animation: glow3 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh3 { animation: sheen3 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp3 { animation: none; }
+    @keyframes glow3 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen3 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(291px); }
+      100% { transform: translateX(291px); }
+    }
+    @keyframes ripple3 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd3:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd3:hover .sh3 { animation-duration: 1.05s; }
+    .bd3:active, .bd3.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd3:active .rp3, .bd3.clicked .rp3 { animation: ripple3 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd3, .sh3, .rp3 { animation: none !important; }
+    }
+  </style>
+  <g class="bd3" clip-path="url(#clip3)">
+    <rect x="0" y="0" width="291" height="40" rx="20" ry="20" fill="url(#vbg3)"/>
+    <rect x="0" y="0" width="117" height="40" rx="20" ry="20" fill="url(#lbl3)"/>
+    <rect x="119" y="0" width="8" height="40" fill="url(#lbl3)"/>
+    <rect x="117" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh3">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen3)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp3" cx="199" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">软件著作权</text>
+    <text x="137" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">2026R11L3437896</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">©</text>
+  </g>
+</svg>
+
+</button>
+<button type="button" class="badge-cell rise group" data-idx="4" data-label="零代码提示命令" data-value="船舶PHM全生命周期" data-href="" data-note="覆盖船舶预测与健康管理（PHM）全生命周期的零代码提示命令集，与 Hermes 智能体的 14 个工具配合使用。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 317 40" role="img" aria-label="零代码提示命令: 船舶PHM全生命周期" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>零代码提示命令 - 船舶PHM全生命周期</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B4FBF"/>
+      <stop offset="1" stop-color="#4F8CF7"/>
+    </linearGradient>
+    <linearGradient id="sheen4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip4">
+      <rect x="0" y="0" width="317" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd4 { animation: glow4 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh4 { animation: sheen4 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp4 { animation: none; }
+    @keyframes glow4 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen4 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(317px); }
+      100% { transform: translateX(317px); }
+    }
+    @keyframes ripple4 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd4:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd4:hover .sh4 { animation-duration: 1.05s; }
+    .bd4:active, .bd4.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd4:active .rp4, .bd4.clicked .rp4 { animation: ripple4 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd4, .sh4, .rp4 { animation: none !important; }
+    }
+  </style>
+  <g class="bd4" clip-path="url(#clip4)">
+    <rect x="0" y="0" width="317" height="40" rx="20" ry="20" fill="url(#vbg4)"/>
+    <rect x="0" y="0" width="143" height="40" rx="20" ry="20" fill="url(#lbl4)"/>
+    <rect x="145" y="0" width="8" height="40" fill="url(#lbl4)"/>
+    <rect x="143" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh4">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen4)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp4" cx="225" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">零代码提示命令</text>
+    <text x="163" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">船舶PHM全生命周期</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">&gt;_</text>
+  </g>
+</svg>
+
+</button>
+<button type="button" class="badge-cell rise group" data-idx="5" data-label="Paper" data-value="EAAI · HiTAG-Diag" data-href="" data-note="论文 Agent-Driven Telemetry Diagnostics for Watercraft Using Hierarchical Tags（EAAI 投稿），code/ 即其复现包。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 271 40" role="img" aria-label="Paper: EAAI · HiTAG-Diag" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>Paper - EAAI · HiTAG-Diag</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16324F"/>
+      <stop offset="1" stop-color="#3E6E9C"/>
+    </linearGradient>
+    <linearGradient id="sheen5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip5">
+      <rect x="0" y="0" width="271" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd5 { animation: glow5 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh5 { animation: sheen5 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp5 { animation: none; }
+    @keyframes glow5 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen5 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(271px); }
+      100% { transform: translateX(271px); }
+    }
+    @keyframes ripple5 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd5:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd5:hover .sh5 { animation-duration: 1.05s; }
+    .bd5:active, .bd5.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd5:active .rp5, .bd5.clicked .rp5 { animation: ripple5 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd5, .sh5, .rp5 { animation: none !important; }
+    }
+  </style>
+  <g class="bd5" clip-path="url(#clip5)">
+    <rect x="0" y="0" width="271" height="40" rx="20" ry="20" fill="url(#vbg5)"/>
+    <rect x="0" y="0" width="90" height="40" rx="20" ry="20" fill="url(#lbl5)"/>
+    <rect x="92" y="0" width="8" height="40" fill="url(#lbl5)"/>
+    <rect x="90" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh5">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen5)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp5" cx="175" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">Paper</text>
+    <text x="110" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">EAAI · HiTAG-Diag</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">¶</text>
+  </g>
+</svg>
+
+</button>
+<button type="button" class="badge-cell rise group" data-idx="6" data-label="Stack" data-value="Elastic 9.5 · ES/Kibana/Fleet" data-href="" data-note="部署平台运行在单节点 Elastic Stack 上：Elasticsearch、Kibana 与 Fleet Server。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 362 40" role="img" aria-label="Stack: Elastic 9.5 · ES/Kibana/Fleet" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>Stack - Elastic 9.5 · ES/Kibana/Fleet</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00897F"/>
+      <stop offset="1" stop-color="#00BFB3"/>
+    </linearGradient>
+    <linearGradient id="sheen6" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip6">
+      <rect x="0" y="0" width="362" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd6 { animation: glow6 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh6 { animation: sheen6 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp6 { animation: none; }
+    @keyframes glow6 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen6 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(362px); }
+      100% { transform: translateX(362px); }
+    }
+    @keyframes ripple6 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd6:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd6:hover .sh6 { animation-duration: 1.05s; }
+    .bd6:active, .bd6.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd6:active .rp6, .bd6.clicked .rp6 { animation: ripple6 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd6, .sh6, .rp6 { animation: none !important; }
+    }
+  </style>
+  <g class="bd6" clip-path="url(#clip6)">
+    <rect x="0" y="0" width="362" height="40" rx="20" ry="20" fill="url(#vbg6)"/>
+    <rect x="0" y="0" width="90" height="40" rx="20" ry="20" fill="url(#lbl6)"/>
+    <rect x="92" y="0" width="8" height="40" fill="url(#lbl6)"/>
+    <rect x="90" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh6">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen6)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp6" cx="221" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">Stack</text>
+    <text x="110" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">Elastic 9.5 · ES/Kibana/Fleet</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">E</text>
+  </g>
+</svg>
+
+</button>
+<button type="button" class="badge-cell rise group" data-idx="7" data-label="Pipeline" data-value="Python 3 · P01→P10" data-href="" data-note="复现套件的十道工序，从摄取、净化、标注、检测到演化审计均由 Python 脚本确定性生成。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 299 40" role="img" aria-label="Pipeline: Python 3 · P01→P10" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>Pipeline - Python 3 · P01→P10</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B5B8C"/>
+      <stop offset="1" stop-color="#3E93C8"/>
+    </linearGradient>
+    <linearGradient id="sheen7" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip7">
+      <rect x="0" y="0" width="299" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd7 { animation: glow7 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh7 { animation: sheen7 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp7 { animation: none; }
+    @keyframes glow7 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen7 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(299px); }
+      100% { transform: translateX(299px); }
+    }
+    @keyframes ripple7 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd7:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd7:hover .sh7 { animation-duration: 1.05s; }
+    .bd7:active, .bd7.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd7:active .rp7, .bd7.clicked .rp7 { animation: ripple7 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd7, .sh7, .rp7 { animation: none !important; }
+    }
+  </style>
+  <g class="bd7" clip-path="url(#clip7)">
+    <rect x="0" y="0" width="299" height="40" rx="20" ry="20" fill="url(#vbg7)"/>
+    <rect x="0" y="0" width="112" height="40" rx="20" ry="20" fill="url(#lbl7)"/>
+    <rect x="114" y="0" width="8" height="40" fill="url(#lbl7)"/>
+    <rect x="112" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh7">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen7)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp7" cx="200" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">Pipeline</text>
+    <text x="132" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">Python 3 · P01→P10</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">Py</text>
+  </g>
+</svg>
+
+</button>
+<button type="button" class="badge-cell rise group" data-idx="8" data-label="Repro subset" data-value="59 engine + 1 IMU" data-href="" data-note="随包的 59 个发动机遥测文件与 1 个 IMU 文件，为可复现子集；与论文全航程的差异在页面下方如实对照。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 319 40" role="img" aria-label="Repro subset: 59 engine + 1 IMU" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>Repro subset - 59 engine + 1 IMU</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B6E78"/>
+      <stop offset="1" stop-color="#17A2AE"/>
+    </linearGradient>
+    <linearGradient id="sheen8" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip8">
+      <rect x="0" y="0" width="319" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl8" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd8 { animation: glow8 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh8 { animation: sheen8 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp8 { animation: none; }
+    @keyframes glow8 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen8 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(319px); }
+      100% { transform: translateX(319px); }
+    }
+    @keyframes ripple8 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd8:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd8:hover .sh8 { animation-duration: 1.05s; }
+    .bd8:active, .bd8.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd8:active .rp8, .bd8.clicked .rp8 { animation: ripple8 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd8, .sh8, .rp8 { animation: none !important; }
+    }
+  </style>
+  <g class="bd8" clip-path="url(#clip8)">
+    <rect x="0" y="0" width="319" height="40" rx="20" ry="20" fill="url(#vbg8)"/>
+    <rect x="0" y="0" width="140" height="40" rx="20" ry="20" fill="url(#lbl8)"/>
+    <rect x="142" y="0" width="8" height="40" fill="url(#lbl8)"/>
+    <rect x="140" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh8">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen8)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp8" cx="224" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">Repro subset</text>
+    <text x="160" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">59 engine + 1 IMU</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">R</text>
+  </g>
+</svg>
+
+</button>
+<button type="button" class="badge-cell rise group" data-idx="9" data-label="License" data-value="Mulan PSL v1" data-href="" data-note="仓库根目录按木兰宽松许可证第 1 版授权；code/ 包另注明代码 MIT、数据产物 CC-BY-4.0。">
+<!-- (c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053) | PHM-ship - Ship Telemetry Diagnostics Platform | reg 2026R11L3437896 | Mulan PSL v1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 250 40" role="img" aria-label="License: Mulan PSL v1" style="width:100%;height:auto;display:block">
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:dcterms="http://purl.org/dc/terms/"
+             xmlns:xmp="http://ns.adobe.com/xap/1.0/">
+      <rdf:Description rdf:about="https://orcid.org/0009-0001-8645-3021">
+        <dc:title>License - Mulan PSL v1</dc:title>
+        <dc:creator><rdf:Seq>
+          <rdf:li>Fuhua Tang (ORCID 0009-0001-8645-3021)</rdf:li>
+          <rdf:li>Lihong Qi (ORCID 0009-0000-6831-7053)</rdf:li>
+        </rdf:Seq></dc:creator>
+        <dc:rights>(c) 2026 Fuhua Tang (ORCID 0009-0001-8645-3021) &amp; Lihong Qi (ORCID 0009-0000-6831-7053)</dc:rights>
+        <dc:date>2026-12-22</dc:date>
+        <dcterms:license>Mulan PSL v1</dcterms:license>
+        <dcterms:identifier>2026R11L3437896</dcterms:identifier>
+        <xmp:CreatorTool>PHM-ship badge generator (make_badges.py)</xmp:CreatorTool>
+        <xmp:CreateDate>2026-12-22</xmp:CreateDate>
+      </rdf:Description>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="vbg9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A5511"/>
+      <stop offset="1" stop-color="#C2861B"/>
+    </linearGradient>
+    <linearGradient id="sheen9" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip9">
+      <rect x="0" y="0" width="250" height="40" rx="20" ry="20"/>
+    </clipPath>
+    <linearGradient id="lbl9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E293B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .bd9 { animation: glow9 3.6s ease-in-out infinite; transform-origin: center;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1), filter .26s ease; }
+    .sh9 { animation: sheen9 4.2s cubic-bezier(.2,.8,.2,1) infinite;
+             transition: transform .26s cubic-bezier(.2,.8,.2,1); }
+    .rp9 { animation: none; }
+    @keyframes glow9 {
+      0%,100% { filter: drop-shadow(0 1px 2px rgba(15,23,42,.10)); }
+      50%     { filter: drop-shadow(0 4px 10px rgba(15,23,42,.26)); }
+    }
+    @keyframes sheen9 {
+      0%   { transform: translateX(-170px); }
+      55%  { transform: translateX(250px); }
+      100% { transform: translateX(250px); }
+    }
+    @keyframes ripple9 {
+      0%   { r: 4px;  opacity: .55; }
+      100% { r: 56px; opacity: 0;   }
+    }
+    .bd9:hover  { animation: none; filter: drop-shadow(0 8px 18px rgba(15,23,42,.34)) saturate(1.15);
+                    transform: translateY(-2px) scale(1.035); }
+    .bd9:hover .sh9 { animation-duration: 1.05s; }
+    .bd9:active, .bd9.clicked { animation: none; transform: scale(.965);
+                    filter: drop-shadow(0 2px 6px rgba(15,23,42,.30)); }
+    .bd9:active .rp9, .bd9.clicked .rp9 { animation: ripple9 .55s cubic-bezier(.2,.8,.2,1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .bd9, .sh9, .rp9 { animation: none !important; }
+    }
+  </style>
+  <g class="bd9" clip-path="url(#clip9)">
+    <rect x="0" y="0" width="250" height="40" rx="20" ry="20" fill="url(#vbg9)"/>
+    <rect x="0" y="0" width="105" height="40" rx="20" ry="20" fill="url(#lbl9)"/>
+    <rect x="107" y="0" width="8" height="40" fill="url(#lbl9)"/>
+    <rect x="105" y="0" width="2.5" height="40" fill="#ffffff" fill-opacity="0.28"/>
+    <g class="sh9">
+      <rect x="0" y="-8" width="46" height="56" fill="url(#sheen9)" transform="skewX(-18)"/>
+    </g>
+    <circle class="rp9" cx="172" cy="20" r="4" fill="#ffffff" fill-opacity="0"/>
+    <text x="42" y="21" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="13.0" font-weight="600" fill="#E2E8F0" letter-spacing="0.6">License</text>
+    <text x="125" y="21.5" font-family="'PingFang SC','Microsoft YaHei','DejaVu Sans',sans-serif"
+          font-size="14.0" font-weight="700" fill="#FFFFFF">Mulan PSL v1</text>
+    <text x="15" y="22" font-family="'DejaVu Sans Mono',monospace" font-size="12"
+          font-weight="700" fill="#FFFFFF" fill-opacity="0.82">L</text>
+  </g>
+</svg>
+
+</button>
+      </div>
+    </div>
+    <aside class="lg:col-span-2">
+      <div class="sticky top-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_18px_40px_rgba(15,23,42,0.08)]">
+        <p class="text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-500">徽标详情</p>
+        <p class="mt-3 text-[16px] font-semibold text-slate-900" id="meta-badge">尚未选择</p>
+        <p class="mono mt-1 break-all text-[17px] font-bold text-[#1B4FBF]" id="meta-value">点击左侧任一徽标</p>
+        <p class="mt-3 text-[15px] leading-relaxed text-slate-600" id="meta-note">
+          每一枚徽标都带有独立的矢量图形与版权元数据，可单独取用，也可整组引用。
+        </p>
+        <a class="meta-link mt-4 disabled" id="meta-link" rel="noopener">在 ORCID 打开</a>
+        <p class="mt-4 text-[13px] text-slate-500" id="meta-idx">0 / 9</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="serif text-[26px] font-bold text-slate-900">阶段编排器：默认执行哪些阶段</h2>
+    <p class="mt-3 max-w-[52rem] text-[16px] leading-relaxed text-slate-600">
+      安装脚本定义了十个阶段处理器，其中 Fleet 策略与 Fleet Server 默认被注释掉。
+      勾选或取消下面的复选框，观察默认执行数量的变化；高亮为暖色的卡片即默认跳过的阶段。
+    </p>
+    <div class="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4">
+      <p class="text-[16px] text-slate-700">默认执行 <span class="mono text-[24px] font-bold text-[#1B4FBF]" id="stage-count">8</span> / 10 个阶段</p>
+      <p class="text-[15px] text-slate-600" id="stage-note">Fleet 策略与 Fleet Server 需以 --redo 6 / --redo 7 单独运行。</p>
+      <button type="button" id="stage-reset"
+              class="stage-reset-btn rounded-full border border-slate-300 bg-slate-50 px-4 py-2 text-[15px] font-semibold text-slate-700">恢复默认</button>
+      <p class="text-[13px] text-slate-500" id="stage-feedback">尚未操作</p>
+    </div>
+    <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3" id="stage-grid">
+<label class="stage-card group" data-key="env"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="1" checked><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">01 · 环境检查</span><span class="block text-[15px] leading-relaxed text-slate-600">确认非 root + sudo、依赖命令与内存余量</span></span></span></label>
+<label class="stage-card group" data-key="install"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="2" checked><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">02 · 安装套件</span><span class="block text-[15px] leading-relaxed text-slate-600">拉取安装包、落配置、起服务</span></span></span></label>
+<label class="stage-card group" data-key="es"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="3" checked><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">03 · 配置 Elasticsearch</span><span class="block text-[15px] leading-relaxed text-slate-600">堆内存 700m、端口 9200、对外通告 IP</span></span></span></label>
+<label class="stage-card group" data-key="kibana"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="4" checked><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">04 · 配置 Kibana</span><span class="block text-[15px] leading-relaxed text-slate-600">对接 ES、端口 5601、部署看板</span></span></span></label>
+<label class="stage-card group" data-key="pipelines"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="5" checked><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">05 · 摄入管线</span><span class="block text-[15px] leading-relaxed text-slate-600">建 pipeline 与索引模板，投放目录就位</span></span></span></label>
+<label class="stage-card group" data-key="fleet_policy"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="6" ><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">06 · Fleet 策略</span><span class="block text-[15px] leading-relaxed text-slate-600">默认被注释，需 --redo 6 单独运行</span></span></span></label>
+<label class="stage-card group" data-key="fleet_server"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="7" ><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">07 · Fleet Server</span><span class="block text-[15px] leading-relaxed text-slate-600">默认被注释，需 --redo 7 单独运行</span></span></span></label>
+<label class="stage-card group" data-key="agent"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="8" checked><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">08 · 采集 Agent</span><span class="block text-[15px] leading-relaxed text-slate-600">装在 ext4 分区，盯住数据投放目录</span></span></span></label>
+<label class="stage-card group" data-key="ml"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="9" checked><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">09 · 机器学习检测</span><span class="block text-[15px] leading-relaxed text-slate-600">船机异常作业：15 分钟窗口、按通道取均值</span></span></span></label>
+<label class="stage-card group" data-key="done"><span class="flex items-start gap-3"><input type="checkbox" class="stage-box mt-[3px]" data-idx="10" checked><span class="min-w-0"><span class="block text-[16px] font-semibold text-slate-900">10 · 部署总览</span><span class="block text-[15px] leading-relaxed text-slate-600">输出访问地址、凭据与数据落地流</span></span></span></label>
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="serif text-[26px] font-bold text-slate-900">三个面板：指标、对照与工具清单</h2>
+    <div class="mt-5 flex flex-wrap gap-3" role="tablist" aria-label="数据面板">
+      <button type="button" role="tab" id="tabbtn-1" class="tab-btn rounded-full px-5 py-2 text-[15px] font-semibold" aria-selected="true" aria-controls="tabpanel-1">关键指标</button>
+      <button type="button" role="tab" id="tabbtn-2" class="tab-btn rounded-full px-5 py-2 text-[15px] font-semibold" aria-selected="false" aria-controls="tabpanel-2">子集与论文对照</button>
+      <button type="button" role="tab" id="tabbtn-3" class="tab-btn rounded-full px-5 py-2 text-[15px] font-semibold" aria-selected="false" aria-controls="tabpanel-3">智能体工具清单</button>
+    </div>
+    <div class="mt-6" role="tabpanel" id="tabpanel-1" aria-labelledby="tabbtn-1">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><div class="rounded-2xl border border-slate-200 bg-white px-4 py-4"><p class="mono text-[26px] font-bold leading-none text-[#1B4FBF]">0.92</p><p class="mt-2 text-[15px] text-slate-600">J(Y_F, Y_O)</p></div><div class="rounded-2xl border border-slate-200 bg-white px-4 py-4"><p class="mono text-[26px] font-bold leading-none text-[#1B4FBF]">31 / 673</p><p class="mt-2 text-[15px] text-slate-600">净化后保留通道</p></div><div class="rounded-2xl border border-slate-200 bg-white px-4 py-4"><p class="mono text-[26px] font-bold leading-none text-[#1B4FBF]">0.416</p><p class="mt-2 text-[15px] text-slate-600">NP-RCF macro F1</p></div><div class="rounded-2xl border border-slate-200 bg-white px-4 py-4"><p class="mono text-[26px] font-bold leading-none text-[#1B4FBF]">0.000</p><p class="mt-2 text-[15px] text-slate-600">扰动 ΔF1</p></div><div class="rounded-2xl border border-slate-200 bg-white px-4 py-4"><p class="mono text-[26px] font-bold leading-none text-[#1B4FBF]">0.000</p><p class="mt-2 text-[15px] text-slate-600">折 5 AUC</p></div><div class="rounded-2xl border border-slate-200 bg-white px-4 py-4"><p class="mono text-[26px] font-bold leading-none text-[#1B4FBF]">59 + 1</p><p class="mt-2 text-[15px] text-slate-600">随包文件</p></div></div>
+    </div>
+    <div class="mt-6" role="tabpanel" id="tabpanel-2" aria-labelledby="tabbtn-2" hidden><div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white"><table class="w-full min-w-[560px] border-collapse text-[15px]"><thead><tr class="bg-[rgba(27,79,191,0.06)] text-left"><th class="px-4 py-3 font-semibold">指标</th><th class="px-4 py-3 font-semibold">本包（59 文件子集）</th><th class="px-4 py-3 font-semibold">论文（全航程）</th></tr></thead><tbody><tr class="border-t border-slate-100"><td class="px-4 py-3 text-slate-900">J(Y_F, Y_O)</td><td class="mono px-4 py-3 text-slate-700">0.92</td><td class="mono px-4 py-3 text-slate-700">0.052</td></tr><tr class="border-t border-slate-100"><td class="px-4 py-3 text-slate-900">净化后保留通道</td><td class="mono px-4 py-3 text-slate-700">31 / 673</td><td class="mono px-4 py-3 text-slate-700">24 / 673</td></tr><tr class="border-t border-slate-100"><td class="px-4 py-3 text-slate-900">NP-RCF macro F1</td><td class="mono px-4 py-3 text-slate-700">0.416</td><td class="mono px-4 py-3 text-slate-700">0.635</td></tr><tr class="border-t border-slate-100"><td class="px-4 py-3 text-slate-900">技能演化 F1</td><td class="mono px-4 py-3 text-slate-700">0.50 / 1.00 / 1.00</td><td class="mono px-4 py-3 text-slate-700">0.834 / 0.770 / 0.846</td></tr><tr class="border-t border-slate-100"><td class="px-4 py-3 text-slate-900">扰动 ΔF1</td><td class="mono px-4 py-3 text-slate-700">0.000</td><td class="mono px-4 py-3 text-slate-700">−0.254</td></tr><tr class="border-t border-slate-100"><td class="px-4 py-3 text-slate-900">折 5 AUC</td><td class="mono px-4 py-3 text-slate-700">0.000（尾折反转）</td><td class="mono px-4 py-3 text-slate-700">船坞折 0.32–0.36</td></tr></tbody></table></div><p class="mt-3 text-[13px] leading-relaxed text-slate-500">引用上述子集数值时，须同时说明切片覆盖范围（文件数、切片数、工况）；尾折 AUC 反转属该子集特性，不应作为全航程结论。</p></div>
+    <div class="mt-6" role="tabpanel" id="tabpanel-3" aria-labelledby="tabbtn-3" hidden><div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"><div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[16px] font-semibold text-slate-900">管线</p><p class="mt-3 leading-loose"><span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">pipeline_run</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">pipeline_status</span> </p></div><div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[16px] font-semibold text-slate-900">净化</p><p class="mt-3 leading-loose"><span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">channel_census</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">funnel</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">kept_channels</span> </p></div><div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[16px] font-semibold text-slate-900">标注与检测</p><p class="mt-3 leading-loose"><span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">label_report</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">detection_metrics</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">cross_validation</span> </p></div><div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[16px] font-semibold text-slate-900">联动与技能</p><p class="mt-3 leading-loose"><span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">linkage_sample</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">skill_status</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">skill_evolution</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">perturbation_audit</span> </p></div><div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-[16px] font-semibold text-slate-900">图表与数据</p><p class="mt-3 leading-loose"><span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">make_figure(n)</span> <span class="mono inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[13px] text-slate-700">tsdb_query(sql)</span> </p></div></div></div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="serif text-[26px] font-bold text-slate-900">标识、许可与注入的元数据</h2>
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6">
+        <p class="text-[17px] font-semibold text-slate-900">创作者标识</p>
+        <p class="mt-3 text-[15px] leading-relaxed text-slate-600">
+          唐福华（Fuhua Tang）与该合作者的研究者标识、软件著作权登记号与许可条款如下；
+          两个标识均可点击前往对应的公开记录页核对。
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a class="meta-link" href="https://orcid.org/0009-0001-8645-3021" rel="noopener">Fuhua Tang · 0009-0001-8645-3021</a>
+          <a class="meta-link" href="https://orcid.org/0009-0000-6831-7053" rel="noopener">Lihong Qi · 0009-0000-6831-7053</a>
+        </div>
+        <p class="mt-5 text-[15px] leading-relaxed text-slate-600">
+          软件著作权登记号 <span class="mono font-bold text-slate-900">2026R11L3437896</span>；
+          仓库根目录按木兰宽松许可证第 1 版（Mulan PSL v1）授权，code/ 包另注明代码 MIT、数据产物 CC-BY-4.0。
+        </p>
+      </div>
+      <div class="rounded-3xl border border-slate-200 bg-white p-6">
+        <p class="text-[17px] font-semibold text-slate-900">插图内嵌的版权元数据</p>
+        <p class="mt-3 text-[15px] leading-relaxed text-slate-600">
+          图形摘要、信息图、图标徽标与横幅插图都已写入同样的版权信息：PNG 走
+          <span class="mono text-[14px]">tEXt</span> 与 <span class="mono text-[14px]">iTXt</span> 文本块，
+          SVG 走 <span class="mono text-[14px]">metadata</span> 元素与注释。
+        </p>
+        <details class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+          <summary class="cursor-pointer text-[15px] font-semibold text-slate-800">查看写入的字段</summary>
+          <ul class="mt-3 space-y-2 text-[15px] leading-relaxed text-slate-600">
+            <li>标题：图形摘要 / 信息图 / 徽标 / 横幅插图</li>
+            <li>作者：Fuhua Tang（0009-0001-8645-3021）、Lihong Qi（0009-0000-6831-7053）</li>
+            <li>版权：© 2026 两位作者，随 PHM-ship 项目</li>
+            <li>标识：2026R11L3437896；许可：Mulan PSL v1</li>
+            <li>生成工具：PHM-ship 资产脚本；XMP 包同步写入 iTXt 块</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-14 border-t border-slate-200 pt-6">
+    <p class="text-[13px] leading-relaxed text-slate-500">
+      © 2026 Fuhua Tang（ORCID 0009-0001-8645-3021）与 Lihong Qi（ORCID 0009-0000-6831-7053）·
+      随 PHM-ship 项目发布 · 软件著作权登记号 2026R11L3437896 · Mulan PSL v1
+    </p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var BADGES = [{"f": "orcid-fuhua-tang.svg", "label": "ORCID iD", "value": "0009-0001-8645-3021", "href": "https://orcid.org/0009-0001-8645-3021", "note": "唐福华（Fuhua Tang）的研究者标识。ORCID 记录：上海交通大学计算机科学硕士（2003–2005）、浙江大学计算机科学本科（1984–1988）、江南大学商学院受邀教授岗（2012 年起）。"}, {"f": "orcid-lihong-qi.svg", "label": "ORCID iD", "value": "0009-0000-6831-7053", "href": "https://orcid.org/0009-0000-6831-7053", "note": "齐丽红（Lihong Qi）的研究者标识。ORCID 记录：无锡太湖学院法学院副教授，2013 年 1 月起任职。"}, {"f": "software-copyright.svg", "label": "软件著作权", "value": "2026R11L3437896", "href": "", "note": "软件著作权登记号，用于标注本仓库与配套交付物。该编号由项目方提供，未在公开数据库检索到对应记录。"}, {"f": "zero-code-prompts.svg", "label": "零代码提示命令", "value": "船舶PHM全生命周期", "href": "", "note": "覆盖船舶预测与健康管理（PHM）全生命周期的零代码提示命令集，与 Hermes 智能体的 14 个工具配合使用。"}, {"f": "paper-eaai.svg", "label": "Paper", "value": "EAAI · HiTAG-Diag", "href": "", "note": "论文 Agent-Driven Telemetry Diagnostics for Watercraft Using Hierarchical Tags（EAAI 投稿），code/ 即其复现包。"}, {"f": "elastic-stack.svg", "label": "Stack", "value": "Elastic 9.5 · ES/Kibana/Fleet", "href": "", "note": "部署平台运行在单节点 Elastic Stack 上：Elasticsearch、Kibana 与 Fleet Server。"}, {"f": "python-pipeline.svg", "label": "Pipeline", "value": "Python 3 · P01→P10", "href": "", "note": "复现套件的十道工序，从摄取、净化、标注、检测到演化审计均由 Python 脚本确定性生成。"}, {"f": "repro-subset.svg", "label": "Repro subset", "value": "59 engine + 1 IMU", "href": "", "note": "随包的 59 个发动机遥测文件与 1 个 IMU 文件，为可复现子集；与论文全航程的差异在页面下方如实对照。"}, {"f": "license-mulan.svg", "label": "License", "value": "Mulan PSL v1", "href": "", "note": "仓库根目录按木兰宽松许可证第 1 版授权；code/ 包另注明代码 MIT、数据产物 CC-BY-4.0。"}];
+
+  var badgeGrid = document.getElementById("badge-grid");
+  var metaBadge = document.getElementById("meta-badge");
+  var metaValue = document.getElementById("meta-value");
+  var metaNote = document.getElementById("meta-note");
+  var metaLink = document.getElementById("meta-link");
+  var metaIdx = document.getElementById("meta-idx");
+
+  function renderBadge(i) {
+    var b = BADGES[i - 1];
+    metaBadge.textContent = b.label;
+    metaValue.textContent = b.value;
+    metaNote.textContent = b.note;
+    metaIdx.textContent = i + " / " + BADGES.length;
+    if (b.href) {
+      metaLink.href = b.href;
+      metaLink.textContent = "在 ORCID 打开";
+      metaLink.classList.remove("disabled");
+    } else {
+      metaLink.removeAttribute("href");
+      metaLink.textContent = "该徽标没有外部链接";
+      metaLink.classList.add("disabled");
+    }
+  }
+
+  badgeGrid.addEventListener("click", function (ev) {
+    var cell = ev.target.closest(".badge-cell");
+    if (!cell) { return; }
+    var idx = parseInt(cell.getAttribute("data-idx"), 10);
+    renderBadge(idx);
+    var svg = cell.querySelector("svg");
+    Array.prototype.forEach.call(badgeGrid.querySelectorAll("svg"), function (s) {
+      s.classList.remove("clicked");
+      void s.offsetWidth;
+    });
+    if (svg) {
+      svg.classList.add("clicked");
+      window.setTimeout(function () { svg.classList.remove("clicked"); }, 620);
+    }
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".stage-box"));
+  var resetTicks = 0;
+  var stageCount = document.getElementById("stage-count");
+  var headCount = document.getElementById("head-count");
+  var stageNote = document.getElementById("stage-note");
+
+  function renderStages() {
+    var on = boxes.filter(function (b) { return b.checked; }).length;
+    stageCount.textContent = String(on);
+    headCount.textContent = String(on);
+    stageNote.textContent = (on === 10)
+      ? "十个阶段全部执行；此时 Fleet 策略与 Fleet Server 也会一并跑完。"
+      : "默认执行 " + on + " / 10 个阶段；Fleet 策略与 Fleet Server 需以 --redo 6 / --redo 7 单独运行。";
+  }
+
+  boxes.forEach(function (b) { b.addEventListener("change", renderStages); });
+
+  document.getElementById("stage-reset").addEventListener("click", function () {
+    boxes.forEach(function (b) {
+      var idx = parseInt(b.getAttribute("data-idx"), 10);
+      b.checked = (idx !== 6 && idx !== 7);
+    });
+    renderStages();
+    resetTicks += 1;
+    var fb = document.getElementById("stage-feedback");
+    fb.textContent = "已恢复默认：8 / 10 个阶段（第 " + resetTicks + " 次重置，“阶段 6、7”仍为跳过）";
+    var btn = document.getElementById("stage-reset");
+    btn.classList.add("is-pressed");
+    window.setTimeout(function () { btn.classList.remove("is-pressed"); }, 500);
+  });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  tabs.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tabs.forEach(function (other) {
+        var selected = other === btn;
+        other.setAttribute("aria-selected", selected ? "true" : "false");
+        var panel = document.getElementById(other.getAttribute("aria-controls"));
+        if (panel) { panel.hidden = !selected; }
+      });
+    });
+  });
+
+  renderStages();
+})();
+</script>
+</body>
+</html>
